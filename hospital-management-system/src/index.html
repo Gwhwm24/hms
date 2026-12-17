@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <!-- Sidebar content goes here -->
+        </aside>
+
+        <div class="main">
+            <!-- Main content goes here -->
+        </div>
+    </div>
+
+    <div class="overlay" id="doctorOverlay" onclick="closeOverlay('doctorOverlay', event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <!-- Modal content for adding/editing doctors -->
+        </div>
+    </div>
+
+    <div class="overlay" id="apptOverlay" onclick="closeOverlay('apptOverlay', event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <!-- Modal content for new appointments -->
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="ti ti-check"></i><span id="toastMsg"></span></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/doctors.js"></script>
+    <script src="js/appointments.js"></script>
+    <script src="js/schedule.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

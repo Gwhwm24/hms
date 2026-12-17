@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Management - MedCore HMS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/doctors.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+            <div>
+                <div class="logo-text">MedCore HMS</div>
+                <div class="logo-sub">Hospital Management</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-label">Main</div>
+            <button class="nav-item" onclick="activateNav(this,'doctors')">
+                <i class="ti ti-stethoscope"></i> Doctors
+            </button>
+            <button class="nav-item" onclick="activateNav(this,'schedule')">
+                <i class="ti ti-calendar"></i> Schedule
+            </button>
+            <button class="nav-item" onclick="activateNav(this,'appointments')">
+                <i class="ti ti-clipboard-list"></i> Appointments
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-pill">
+                <div class="user-avatar">AD</div>
+                <div>
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">System Administrator</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <div class="page-title">Doctor Management</div>
+                <div class="page-sub">Manage hospital doctors, schedules and appointments</div>
+            </div>
+            <div class="topbar-right">
+                <button class="btn" onclick="exportCSV()"><i class="ti ti-download"></i> Export</button>
+                <button class="btn btn-primary" onclick="openAddModal()"><i class="ti ti-plus"></i> Add Doctor</button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search by name or doctor ID..." oninput="renderDoctors()" />
+                <select id="deptFilter" onchange="renderDoctors()">
+                    <option value="">All departments</option>
+                    <option>Cardiology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Oncology</option>
+                    <option>General Medicine</option>
+                    <option>Dermatology</option>
+                    <option>Radiology</option>
+                    <option>ENT</option>
+                    <option>Psychiatry</option>
+                </select>
+                <select id="statusFilter" onchange="renderDoctors()">
+                    <option value="">All statuses</option>
+                    <option>Active</option>
+                    <option>On Leave</option>
+                    <option>Off Duty</option>
+                </select>
+            </div>
+            <div class="doctor-grid" id="doctorGrid"></div>
+        </div><!-- /content -->
+    </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- Add/Edit Doctor Modal -->
+<div class="overlay" id="doctorOverlay" onclick="closeOverlay('doctorOverlay', event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-head">
+            <div class="modal-title" id="modalTitle">Add New Doctor</div>
+            <button class="icon-btn" onclick="closeModal('doctorOverlay')"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">First name *</label><input id="fName" placeholder="e.g. Priya" /></div>
+            <div class="form-group"><label class="form-label">Last name *</label><input id="lName" placeholder="e.g. Sharma" /></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Department *</label>
+                <select id="deptInput">
+                    <option>Cardiology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Oncology</option>
+                    <option>General Medicine</option>
+                    <option>Dermatology</option>
+                    <option>Radiology</option>
+                    <option>ENT</option>
+                    <option>Psychiatry</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select id="statusInput"><option>Active</option><option>On Leave</option><option>Off Duty</option></select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label class="form-label">Experience (years)</label><input id="expInput" type="number" min="0" max="60" placeholder="e.g. 10" /></div>
+            <div class="form-group"><label class="form-label">Phone</label><input id="phoneInput" placeholder="+91 9876543210" /></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input id="emailInput" type="email" placeholder="doctor@hospital.com" /></div>
+        <div class="form-group"><label class="form-label">Qualification</label><input id="qualInput" placeholder="e.g. MBBS, MD Cardiology" /></div>
+        <div class="modal-footer">
+            <button class="btn" onclick="closeModal('doctorOverlay')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveDoctor()"><i class="ti ti-check"></i> Save Doctor</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toastMsg"></span></div>
+
+</body>
+</html>

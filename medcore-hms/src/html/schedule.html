@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Management - MedCore HMS</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+            <div>
+                <div class="logo-text">MedCore HMS</div>
+                <div class="logo-sub">Hospital Management</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-label">Main</div>
+            <button class="nav-item" onclick="activateNav(this,'doctors')">
+                <i class="ti ti-stethoscope"></i> Doctors
+            </button>
+            <button class="nav-item active" onclick="activateNav(this,'schedule')">
+                <i class="ti ti-calendar"></i> Schedule
+            </button>
+            <button class="nav-item" onclick="activateNav(this,'appointments')">
+                <i class="ti ti-clipboard-list"></i> Appointments
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <div class="page-title">Schedule Management</div>
+                <div class="page-sub">Manage doctor schedules and availability</div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Mon – Wed</th>
+                            <th>Thu – Fri</th>
+                            <th>Weekend</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div><!-- /content -->
+    </div><!-- /main -->
+</div><!-- /layout -->
+
+<script src="../js/schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Responsive styles for the Hospital Management System */
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px; /* Adjust base font size for mobile */
+    }
+
+    .sidebar {
+        width: 100%; /* Full width sidebar on mobile */
+        position: relative; /* Change positioning */
+    }
+
+    .main {
+        margin-left: 0; /* Remove margin for main content */
+    }
+
+    .nav {
+        flex-direction: column; /* Stack navigation items */
+    }
+
+    .modal {
+        width: 90%; /* Full width modals on mobile */
+        margin: auto; /* Center modals */
+    }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    body {
+        font-size: 16px; /* Adjust base font size for tablet */
+    }
+
+    .sidebar {
+        width: 250px; /* Fixed width sidebar on tablet */
+    }
+
+    .main {
+        margin-left: 250px; /* Adjust margin for main content */
+    }
+
+    .nav {
+        flex-direction: row; /* Horizontal navigation items */
+    }
+
+    .modal {
+        width: 80%; /* Slightly smaller modals on tablet */
+        margin: auto; /* Center modals */
+    }
+}
+
+/* Desktop styles */
+@media (min-width: 1025px) {
+    body {
+        font-size: 18px; /* Base font size for desktop */
+    }
+
+    .sidebar {
+        width: 300px; /* Fixed width sidebar on desktop */
+    }
+
+    .main {
+        margin-left: 300px; /* Adjust margin for main content */
+    }
+
+    .modal {
+        width: 60%; /* Smaller modals on desktop */
+        margin: auto; /* Center modals */
+    }
+}

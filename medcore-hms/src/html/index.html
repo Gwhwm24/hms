@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore HMS - Home</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+                <div>
+                    <div class="logo-text">MedCore HMS</div>
+                    <div class="logo-sub">Hospital Management</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <div class="nav-label">Main</div>
+                <button class="nav-item" onclick="activateNav(this,'doctors')">
+                    <i class="ti ti-stethoscope"></i> Doctors
+                </button>
+                <button class="nav-item" onclick="activateNav(this,'schedule')">
+                    <i class="ti ti-calendar"></i> Schedule
+                </button>
+                <button class="nav-item" onclick="activateNav(this,'appointments')">
+                    <i class="ti ti-clipboard-list"></i> Appointments
+                </button>
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <div>
+                    <div class="page-title">Welcome to MedCore HMS</div>
+                    <div class="page-sub">Your hospital management solution</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="doctor-grid" id="doctorGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
